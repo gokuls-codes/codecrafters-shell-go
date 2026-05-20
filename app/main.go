@@ -33,7 +33,7 @@ func main() {
 			if args == "exit" || args == "type" || args == "echo" {
 				fmt.Printf("%s is a shell builtin\n", args)
 			} else {
-				fmt.Printf("%s: command not found\n", args)
+				fmt.Printf("%s: not found\n", args)
 			}
 		} else {
 			fmt.Printf("%s: command not found\n", command[:len(command)-1])
