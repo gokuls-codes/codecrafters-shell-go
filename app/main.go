@@ -27,9 +27,8 @@ func main() {
 		}
 
 		if strings.HasPrefix(command, "echo") {
-			fmt.Println(command[5:])
+			fmt.Print(command[5:])
 		} else {
-
 			fmt.Printf("%s: command not found\n", command[:len(command)-1])
 		}
 	}
