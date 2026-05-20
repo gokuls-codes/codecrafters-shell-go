@@ -28,6 +28,13 @@ func main() {
 
 		if strings.HasPrefix(command, "echo") {
 			fmt.Print(command[5:])
+		} else if strings.HasPrefix(command, "type") {
+			args := command[5 : len(command)-1]
+			if args == "exit" || args == "type" || args == "echo" {
+				fmt.Printf("%s is a shell builtin\n", args)
+			} else {
+				fmt.Printf("%s: command not found\n", command[:len(command)-1])
+			}
 		} else {
 			fmt.Printf("%s: command not found\n", command[:len(command)-1])
 		}
