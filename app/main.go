@@ -12,34 +12,51 @@ import (
 var _ = fmt.Print
 
 func main() {
-	// TODO: Uncomment the code below to pass the first stage
+
+	reader := bufio.NewReader(os.Stdin)
 	for true {
 
 		fmt.Print("$ ")
-		command, err := bufio.NewReader(os.Stdin).ReadString('\n')
+		command, err := reader.ReadString('\n')
+		command = strings.TrimSpace(command)
+		fields := strings.Fields(command)
+
+		if len(fields[0]) == 0 {
+			os.Exit(0)
+		}
 
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "Error reading input: ", err)
 			os.Exit(1)
 		}
 
-		if command == "exit\n" {
+		if strings.HasPrefix(fields[0], "exit") {
 			os.Exit(0)
-		}
-
-		if strings.HasPrefix(command, "echo") {
-			fmt.Print(command[5:])
-		} else if strings.HasPrefix(command, "type") {
-			args := command[5 : len(command)-1]
-			if args == "exit" || args == "type" || args == "echo" {
-				fmt.Printf("%s is a shell builtin\n", args)
-			} else if path, _ := exec.LookPath(args); path != "" {
-				fmt.Printf("%s is %s\n", args, path)
-			} else {
-				fmt.Printf("%s: not found\n", args)
-			}
+		} else if strings.HasPrefix(fields[0], "echo") {
+			fmt.Println(command[5:])
+		} else if strings.HasPrefix(fields[0], "type") {
+			handleType(strings.TrimSpace(fields[1]))
+		} else if _, err := exec.LookPath(fields[0]); err == nil {
+			cmd := exec.Command(fields[0], fields[1:]...)
+			cmd.Stdout = os.Stdout
+			cmd.Stderr = os.Stderr
+			cmd.Run()
 		} else {
-			fmt.Printf("%s: command not found\n", command[:len(command)-1])
+			fmt.Println(command + ": command not found")
 		}
 	}
+}
+
+func handleType(command string) {
+	if command == "echo" || command == "type" || command == "exit" {
+		fmt.Printf("%s is a shell builtin\n", command)
+		return
+	}
+
+	if path, err := exec.LookPath(command); err == nil {
+		fmt.Printf("%s is %s\n", command, path)
+		return
+	}
+
+	fmt.Printf("%s: not found\n", command)
 }
