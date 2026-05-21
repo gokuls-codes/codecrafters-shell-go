@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"os/exec"
 	"strings"
 )
 
@@ -32,6 +33,8 @@ func main() {
 			args := command[5 : len(command)-1]
 			if args == "exit" || args == "type" || args == "echo" {
 				fmt.Printf("%s is a shell builtin\n", args)
+			} else if path, _ := exec.LookPath(args); path != "" {
+				fmt.Printf("%s is %s\n", args, path)
 			} else {
 				fmt.Printf("%s: not found\n", args)
 			}
