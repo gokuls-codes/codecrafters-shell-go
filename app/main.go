@@ -34,6 +34,12 @@ func main() {
 			os.Exit(0)
 		} else if strings.HasPrefix(fields[0], "echo") {
 			fmt.Println(command[5:])
+		} else if strings.HasPrefix(fields[0], "pwd") {
+			wd, err := os.Getwd()
+			if err != nil {
+				fmt.Println("Error getting current working directory: ", err)
+			}
+			fmt.Println(wd)
 		} else if strings.HasPrefix(fields[0], "type") {
 			handleType(strings.TrimSpace(fields[1]))
 		} else if _, err := exec.LookPath(fields[0]); err == nil {
