@@ -54,7 +54,7 @@ func main() {
 }
 
 func handleType(command string) {
-	if command == "echo" || command == "type" || command == "exit" {
+	if command == "echo" || command == "type" || command == "exit" || command == "pwd" {
 		fmt.Printf("%s is a shell builtin\n", command)
 		return
 	}
